@@ -89,6 +89,18 @@ class OriginalPortfolioSeeder extends Seeder
           'enabled' => true,
         ]);
         Experience::create([
+          'company' => 'Amadeyr Cloud Ltd',
+          'role' => 'AI ENGINEER (PART-TIME)',
+          'employment_type' => 'Part-time',
+          'location' => 'Banani, Dhaka',
+          'start_date' => '2025-03-01',
+          'current_position' => true,
+          'description' => 'Contributing to ICRA (Information Comprehension Retention Assessment), an upcoming AI-powered platform that assesses how well users understand and retain information. Fine-tuned Wav2Vec2 (CTC) for Bangla speech recognition and GPT-2 XL (1.5B parameters) for Bangla text generation on custom audio-transcript and text datasets, and trained and evaluated custom language models for conversational and language processing tasks.',
+          'technologies' => ['Python', 'PyTorch', 'Wav2Vec2 (CTC)', 'GPT-2 XL', 'LLM Fine-Tuning', 'NLP', 'Bangla Speech Recognition'],
+          'sort_order' => 2,
+          'enabled' => true,
+        ]);
+        Experience::create([
           'company' => 'SteerWeb',
           'role' => 'WEB DEVELOPER (CONTRACTUAL)',
           'employment_type' => 'Contractual',
@@ -97,7 +109,7 @@ class OriginalPortfolioSeeder extends Seeder
           'current_position' => true,
           'description' => 'Engineered a comprehensive job portal handling multi-module user preferences. Streamlined authentication flows and implemented advanced filtering logic, significantly improving platform performance and delivering a seamless user experience across job and tuition modules.',
           'technologies' => ['ReactJS', 'Node.js', 'MongoDB', 'MySQL'],
-          'sort_order' => 2,
+          'sort_order' => 3,
           'enabled' => true,
         ]);
         Experience::create([
@@ -110,7 +122,7 @@ class OriginalPortfolioSeeder extends Seeder
           'current_position' => false,
           'description' => 'Contributed to core web development initiatives, accelerating the delivery of interactive features and optimizing front-end responsiveness.',
           'technologies' => ['Web Development'],
-          'sort_order' => 3,
+          'sort_order' => 4,
           'enabled' => true,
         ]);
 
