@@ -13,6 +13,7 @@ class AboutResource extends JsonResource
             'id' => $this->id,
             'biography' => $this->biography,
             'career_objective' => $this->career_objective,
+            'personal_philosophy' => $this->personal_philosophy,
             'core_strengths' => $this->core_strengths ?? [],
             'quick_facts' => $this->quick_facts ?? [],
             'statistics' => $this->statistics ?? [],

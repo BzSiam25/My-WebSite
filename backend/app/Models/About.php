@@ -8,7 +8,7 @@ class About extends Model
 {
     protected $table = 'about';
     protected $fillable = [
-        'biography', 'career_objective', 'core_strengths', 'quick_facts', 'statistics'
+        'biography', 'career_objective', 'personal_philosophy', 'core_strengths', 'quick_facts', 'statistics'
     ];
     protected $casts = [
         'core_strengths' => 'array',

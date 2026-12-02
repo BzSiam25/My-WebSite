@@ -13,7 +13,6 @@ import { ProjectsSection } from '@/features/home/ProjectsSection';
 import { ExperienceSection } from '@/features/home/ExperienceSection';
 import { SkillsSection } from '@/features/home/SkillsSection';
 import { ResearchSection } from '@/features/home/ResearchSection';
-import { GithubSection } from '@/features/github/GithubSection';
 import { PhotographySection } from '@/features/home/PhotographySection';
 import { AdminPanel } from '@/features/admin/AdminPanel';
 import { ContactPage } from '@/features/contact/ContactPage';
@@ -33,7 +32,6 @@ function Home() {
       <CurrentFocusSection />
 
       <SkillsSection />
-      <GithubSection />
       <PhotographySection />
 
       <BackToTop />
@@ -73,7 +71,7 @@ function JourneyPage() {
 function FeaturedWorkPage() {
   return (
     <>
-      <SEO title="Featured Work | Md. Bayezid Hasan Siam" />
+      <SEO title="Projects | Md. Bayezid Hasan Siam" />
       <ScrollProgress />
       <div className="pt-20">
         <ProjectsSection />

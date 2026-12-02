@@ -30,8 +30,8 @@ export const research: ResearchItem[] = [
     conference: 'Group Research Project',
     year: '2026',
     status: 'Completed (Unpublished)',
-    dataset: '20,000 panoramic dental radiographs (Middle East)',
-    models: ['Mask R-CNN', 'Cascade R-CNN', 'YOLO11m'],
+    dataset: '2,000 panoramic dental radiographs (Middle East)',
+    models: ['Mask R-CNN', 'Cascade Mask R-CNN', 'EfficientNet-B3', 'YOLO11m-Seg'],
     summary:
       'Developed a robust deep learning-based approach for automated third molar segmentation and classification. Supervised by MM Mahbubul Syeed, PhD.',
     authors:

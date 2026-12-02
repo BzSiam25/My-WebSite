@@ -86,6 +86,12 @@ class MediaService
         }
 
         $cleanPath = ltrim($path, '/');
+
+        // Files shipped with the app (backend/public/images) are served directly, not from the storage disk.
+        if (Str::startsWith($cleanPath, 'images/')) {
+            return asset($cleanPath);
+        }
+
         if (Str::startsWith($cleanPath, 'storage/')) {
             $cleanPath = Str::after($cleanPath, 'storage/');
         }

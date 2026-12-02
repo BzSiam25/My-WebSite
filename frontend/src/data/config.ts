@@ -20,7 +20,7 @@ export const siteConfig = {
   ],
   navLinks: [
     { label: 'Who I Am', href: '/#who-i-am' },
-    { label: 'Featured Work', href: '/featured-work' },
+    { label: 'Projects', href: '/featured-work' },
     { label: 'Journey', href: '/journey' },
     { label: 'Research', href: '/research' },
     { label: 'Contact', href: '/contact' },

@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { staggerContainer, slideUpStagger } from '@/lib/motion';
 import { MaxWidthWrapper } from '@/components/layout/MaxWidthWrapper';
-import { siteConfig as fallbackConfig } from '@/data/config';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { useHero } from '@/hooks/usePortfolio';
@@ -32,16 +31,66 @@ const SocialIcon = ({ name }: { name: string }) => {
   }
 };
 
-export function HeroSection() {
-  const { data: heroData } = useHero();
+function HeroSkeleton() {
+  return (
+    <section className="relative flex min-h-[100dvh] w-full flex-col items-center justify-end lg:justify-center overflow-hidden bg-background pt-24 lg:pt-0">
+      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.15),rgba(255,255,255,0))] dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.2),rgba(255,255,255,0))]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[1000px] h-[400px] sm:h-[600px] bg-primary/10 blur-[100px] rounded-full pointer-events-none opacity-60 dark:opacity-30" />
 
-  const displayName = heroData?.name || 'Md. Bayezid Hasan Siam';
-  const subtitle = heroData?.subtitle || 'Software Engineer | AI & Computer Vision Researcher | Open Source Learner';
-  const socials = heroData?.social_links || fallbackConfig.socials;
-  const ctaButtons = heroData?.cta_buttons || [
-    { label: 'View Work', link: '/#projects' },
-    { label: 'Contact Me', link: '/contact' }
-  ];
+      <MaxWidthWrapper className="relative z-10 w-full h-full flex flex-col justify-end lg:justify-center pt-10 lg:pt-0">
+        <div className="flex flex-col lg:flex-row items-center justify-between w-full h-full gap-8 lg:gap-12">
+          <div className="flex flex-col items-center lg:items-start text-center lg:text-left gap-6 lg:gap-8 lg:w-[55%] order-2 lg:order-1 pb-16 lg:pb-0 z-10 w-full">
+            {/* Title Skeleton */}
+            <div className="flex flex-col gap-3 items-center lg:items-start w-full">
+              <div className="h-12 sm:h-16 lg:h-20 w-4/5 max-w-md bg-muted/40 rounded-2xl animate-pulse" />
+              <div className="h-12 sm:h-16 lg:h-20 w-2/3 max-w-sm bg-muted/30 rounded-2xl animate-pulse" />
+            </div>
+
+            {/* Subtitle Skeleton */}
+            <div className="flex flex-col gap-2 items-center lg:items-start w-full max-w-xl">
+              <div className="h-5 w-11/12 bg-muted/30 rounded-lg animate-pulse" />
+              <div className="h-5 w-3/4 bg-muted/20 rounded-lg animate-pulse" />
+            </div>
+
+            {/* CTA Buttons Skeleton */}
+            <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+              <div className="h-12 w-full sm:w-36 rounded-full bg-muted/40 animate-pulse" />
+              <div className="h-12 w-full sm:w-36 rounded-full bg-muted/30 animate-pulse" />
+            </div>
+
+            {/* Social Icons Skeleton */}
+            <div className="flex items-center gap-4 pt-2">
+              <div className="h-11 w-11 rounded-full bg-muted/40 animate-pulse" />
+              <div className="h-11 w-11 rounded-full bg-muted/40 animate-pulse" />
+              <div className="h-11 w-11 rounded-full bg-muted/40 animate-pulse" />
+            </div>
+          </div>
+
+          {/* Profile Image Skeleton */}
+          <div className="lg:w-[45%] flex justify-center lg:justify-end order-1 lg:order-2 self-end w-full relative z-0">
+            <div className="w-64 sm:w-80 lg:w-96 h-[40vh] sm:h-[55vh] lg:h-[70vh] bg-muted/20 rounded-3xl animate-pulse" />
+          </div>
+        </div>
+      </MaxWidthWrapper>
+    </section>
+  );
+}
+
+export function HeroSection() {
+  const { data: heroData, isLoading } = useHero();
+
+  if (isLoading || !heroData) {
+    return <HeroSkeleton />;
+  }
+
+  const displayName = heroData.name || '';
+  const subtitle = heroData.subtitle || heroData.designation || '';
+  const socials = heroData.social_links || [];
+  const ctaButtons = heroData.cta_buttons || [];
+
+  const nameWords = displayName.trim().split(/\s+/);
+  const firstNamePart = nameWords.length > 1 ? nameWords.slice(0, -1).join(' ') : '';
+  const lastNamePart = nameWords.length > 1 ? nameWords.slice(-1).join('') : displayName;
 
   return (
     <section className="relative flex min-h-[100dvh] w-full flex-col items-center justify-end lg:justify-center overflow-hidden bg-background pt-24 lg:pt-0">
@@ -60,71 +109,81 @@ export function HeroSection() {
               variants={slideUpStagger}
               className="text-5xl sm:text-6xl lg:text-7xl xl:text-[5rem] font-extrabold tracking-tighter font-heading text-foreground leading-[1.05]"
             >
-              {displayName.split(' ').slice(0, -1).join(' ')} <br className="hidden xl:block" />
+              {firstNamePart && (
+                <>
+                  {firstNamePart} <br className="hidden xl:block" />
+                </>
+              )}
               <span className="text-transparent bg-clip-text bg-gradient-to-br from-foreground via-foreground/90 to-muted-foreground/50">
-                {displayName.split(' ').slice(-1).join('')}
+                {lastNamePart}
               </span>
             </motion.h1>
 
-            <motion.p
-              variants={slideUpStagger}
-              className="text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed flex flex-col gap-1"
-            >
-              {subtitle.split('|').map((s: string, idx: number) => (
-                <span key={idx}>{s.trim()}</span>
-              ))}
-            </motion.p>
+            {subtitle && (
+              <motion.p
+                variants={slideUpStagger}
+                className="text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed flex flex-col gap-1"
+              >
+                {subtitle.split('|').map((s: string, idx: number) => (
+                  <span key={idx}>{s.trim()}</span>
+                ))}
+              </motion.p>
+            )}
 
-            <motion.div
-              variants={slideUpStagger}
-              className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
-            >
-              {ctaButtons.map((btn: any, idx: number) => {
-                const targetLink = (btn.link === '#contact' || btn.link === '/#contact' || btn.label.toLowerCase().includes('contact'))
-                  ? '/contact'
-                  : btn.link;
-                const isExternal = targetLink.startsWith('http://') || targetLink.startsWith('https://');
+            {ctaButtons.length > 0 && (
+              <motion.div
+                variants={slideUpStagger}
+                className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
+              >
+                {ctaButtons.map((btn: any, idx: number) => {
+                  const targetLink = (btn.link === '#contact' || btn.link === '/#contact' || btn.label.toLowerCase().includes('contact'))
+                    ? '/contact'
+                    : btn.link;
+                  const isExternal = targetLink.startsWith('http://') || targetLink.startsWith('https://');
 
-                return (
-                  <Button
-                    key={idx}
-                    variant={idx === 0 ? "default" : "outline"}
-                    size="lg"
-                    className={idx === 0 
-                      ? "rounded-full px-8 h-12 text-base font-medium group w-full sm:w-auto shadow-xl shadow-primary/25" 
-                      : "rounded-full px-8 h-12 text-base font-medium w-full sm:w-auto bg-background/40 backdrop-blur-lg border-border/50 hover:bg-accent/50 hover:border-border transition-all"}
-                    asChild
+                  return (
+                    <Button
+                      key={idx}
+                      variant={idx === 0 ? "default" : "outline"}
+                      size="lg"
+                      className={idx === 0 
+                        ? "rounded-full px-8 h-12 text-base font-medium group w-full sm:w-auto shadow-xl shadow-primary/25" 
+                        : "rounded-full px-8 h-12 text-base font-medium w-full sm:w-auto bg-background/40 backdrop-blur-lg border-border/50 hover:bg-accent/50 hover:border-border transition-all"}
+                      asChild
+                    >
+                      {isExternal ? (
+                        <a href={targetLink} target="_blank" rel="noopener noreferrer">
+                          {btn.label}
+                          {idx === 0 && <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />}
+                        </a>
+                      ) : (
+                        <Link to={targetLink}>
+                          {btn.label}
+                          {idx === 0 && <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />}
+                        </Link>
+                      )}
+                    </Button>
+                  );
+                })}
+              </motion.div>
+            )}
+
+            {socials.length > 0 && (
+              <motion.div variants={slideUpStagger} className="flex items-center gap-4 pt-2">
+                {socials.map((social: any) => (
+                  <a
+                    key={social.platform}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="p-3 rounded-full bg-secondary/50 border border-border/50 text-muted-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 shadow-sm"
+                    aria-label={social.platform}
                   >
-                    {isExternal ? (
-                      <a href={targetLink} target="_blank" rel="noopener noreferrer">
-                        {btn.label}
-                        {idx === 0 && <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />}
-                      </a>
-                    ) : (
-                      <Link to={targetLink}>
-                        {btn.label}
-                        {idx === 0 && <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />}
-                      </Link>
-                    )}
-                  </Button>
-                );
-              })}
-            </motion.div>
-
-            <motion.div variants={slideUpStagger} className="flex items-center gap-4 pt-2">
-              {socials.map((social: any) => (
-                <a
-                  key={social.platform}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="p-3 rounded-full bg-secondary/50 border border-border/50 text-muted-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 shadow-sm"
-                  aria-label={social.platform}
-                >
-                  <SocialIcon name={social.icon} />
-                </a>
-              ))}
-            </motion.div>
+                    <SocialIcon name={social.icon} />
+                  </a>
+                ))}
+              </motion.div>
+            )}
           </div>
 
           <motion.div
@@ -132,8 +191,8 @@ export function HeroSection() {
             className="lg:w-[45%] flex justify-center lg:justify-end order-1 lg:order-2 self-end w-full relative z-0"
           >
             <img
-              src="/profile-cutout.png"
-              alt="Md. Bayezid Hasan Siam"
+              src={heroData.profile_image || heroData.hero_image || "/profile-cutout.png"}
+              alt={displayName}
               loading="lazy"
               className="w-auto max-h-[55vh] sm:max-h-[70vh] lg:max-h-[95vh] object-contain object-bottom drop-shadow-[0_20px_30px_rgba(0,0,0,0.2)] dark:drop-shadow-[0_20px_30px_rgba(255,255,255,0.05)] -translate-y-4 lg:-translate-y-8 scale-110 lg:scale-125 origin-bottom pointer-events-none"
             />
@@ -160,3 +219,4 @@ export function HeroSection() {
     </section>
   );
 }
+

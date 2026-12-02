@@ -19,7 +19,6 @@ export function AboutSection() {
       <MaxWidthWrapper>
         <SectionHeading
           title="Who I Am"
-          subtitle="My career mission, philosophy, and foundational strengths."
         />
 
         <motion.div

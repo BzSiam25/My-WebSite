@@ -39,7 +39,7 @@ class DatabaseSeeder extends Seeder
                 'short_name' => 'Portfolio',
                 'designation' => 'Software Engineer & Researcher',
                 'subtitle' => 'Building Scalable Web Systems & Intelligent Applications',
-                'description' => 'Welcome! All content on this portfolio is fully dynamic and managed via the Admin Panel.',
+                'description' => 'Welcome! Building scalable web systems and intelligent applications.',
                 'resume_pdf' => null,
                 'profile_image' => null,
                 'hero_image' => null,
@@ -58,7 +58,7 @@ class DatabaseSeeder extends Seeder
         About::updateOrCreate(
             ['id' => 1],
             [
-                'biography' => 'This biography content is managed directly from the Admin Panel.',
+                'biography' => '',
                 'career_objective' => 'Architecting resilient software solutions and deploying production systems.',
                 'core_strengths' => ['Software Engineering', 'System Design', 'API Development'],
                 'quick_facts' => [
@@ -98,7 +98,7 @@ class DatabaseSeeder extends Seeder
         Setting::updateOrCreate(
             ['id' => 1],
             [
-                'site_name' => 'Developer Portfolio',
+                'site_name' => 'Md. Bayezid Hasan Siam',
                 'logo' => null,
                 'favicon' => null,
                 'footer_text' => 'All Rights Reserved',
@@ -122,7 +122,7 @@ class DatabaseSeeder extends Seeder
             [
                 'label' => 'MORE COMING SOON',
                 'title' => 'More updates are on the way.',
-                'description' => 'New projects and research papers will appear here as they are added from the Admin Panel.',
+                'description' => 'New projects and research papers will appear here soon.',
                 'button_text' => 'View Admin Panel',
                 'button_url' => '/admin',
                 'show_button' => true,
@@ -131,7 +131,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Note: Collections (Projects, Skills, Experiences, Education, Research, Journeys, Certificates, Photography, Blog, CurrentFocus)
-        // are left EMPTY so the Admin Panel builds the portfolio from scratch.
+        // Seed initial portfolio content
+        $this->call(OriginalPortfolioSeeder::class);
     }
 }

@@ -84,6 +84,16 @@ export const AboutCMS: React.FC = () => {
             />
           </div>
 
+          <div>
+            <label className="text-xs font-semibold uppercase text-muted-foreground">Personal Philosophy</label>
+            <textarea
+              rows={3}
+              value={formData.personal_philosophy || ''}
+              onChange={(e) => setFormData({ ...formData, personal_philosophy: e.target.value })}
+              className="w-full mt-1 p-2 text-xs bg-background border border-border rounded-xl"
+            />
+          </div>
+
           {/* Core Strengths Chips */}
           <div className="space-y-2">
             <label className="text-xs font-semibold uppercase text-muted-foreground">Core Strengths</label>

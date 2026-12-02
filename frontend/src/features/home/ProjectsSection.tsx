@@ -24,7 +24,7 @@ export function ProjectsSection() {
       <MaxWidthWrapper>
         <div className="pt-4 pb-0 md:pt-6 md:pb-0">
           <SectionHeading
-            title="Featured Work"
+            title="Projects"
             subtitle="A showcase of technical architecture and product engineering."
           />
 

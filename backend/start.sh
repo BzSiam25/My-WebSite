@@ -16,6 +16,13 @@ chmod -R 777 storage bootstrap/cache || true
 echo "Running Database Migrations..."
 php artisan migrate --force
 
+# Seed portfolio content only when the database has no projects yet (never creates admin accounts)
+PROJECT_COUNT="$(php artisan tinker --execute='echo \App\Models\Project::withTrashed()->count();' 2>/dev/null | tail -n 1)"
+if [ "$PROJECT_COUNT" = "0" ]; then
+    echo "Empty database detected - seeding portfolio content..."
+    php artisan db:seed --class=OriginalPortfolioSeeder --force
+fi
+
 # Create public storage symlink if missing
 echo "Creating Storage Link..."
 php artisan storage:link || true

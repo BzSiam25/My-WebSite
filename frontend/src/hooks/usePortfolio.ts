@@ -69,7 +69,7 @@ export function useAbout() {
       const mapped: AboutData = {
         introduction: data.biography || '',
         careerMission: data.career_objective || '',
-        personalPhilosophy: 'Code is not just logic; it\'s storytelling. I believe in writing software that is cinematic in its execution—where every interaction feels intentional and every architecture choice is driven by elegance and performance.',
+        personalPhilosophy: data.personal_philosophy || 'Code is not just logic; it\'s storytelling. I believe in writing software that is cinematic in its execution—where every interaction feels intentional and every architecture choice is driven by elegance and performance.',
         coreStrengths: data.core_strengths || []
       };
       return mapped;

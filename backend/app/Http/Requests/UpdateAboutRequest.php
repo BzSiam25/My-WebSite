@@ -16,6 +16,7 @@ class UpdateAboutRequest extends FormRequest
         return [
             'biography' => 'required|string',
             'career_objective' => 'required|string',
+            'personal_philosophy' => 'nullable|string',
             'core_strengths' => 'nullable|array',
             'quick_facts' => 'nullable|array',
             'statistics' => 'nullable|array',
