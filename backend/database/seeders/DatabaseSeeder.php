@@ -44,7 +44,7 @@ class DatabaseSeeder extends Seeder
                 'profile_image' => null,
                 'hero_image' => null,
                 'cta_buttons' => [
-                    ['label' => 'View Work', 'link' => '#projects'],
+                    ['label' => 'View Work', 'link' => '/featured-work'],
                     ['label' => 'Contact Me', 'link' => '#contact']
                 ],
                 'social_links' => [

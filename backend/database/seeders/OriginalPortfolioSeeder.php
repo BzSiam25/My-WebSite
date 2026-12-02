@@ -27,7 +27,7 @@ class OriginalPortfolioSeeder extends Seeder
           'subtitle' => 'Building Scalable Web Systems & Intelligent Applications',
           'description' => 'I build intelligent systems that bridge the gap between complex engineering and seamless human experiences.',
           'cta_buttons' => [
-              ['label' => 'View Projects', 'link' => '#projects'],
+              ['label' => 'View Projects', 'link' => '/featured-work'],
               ['label' => 'Contact Me', 'link' => '/contact'],
           ],
           'social_links' => [

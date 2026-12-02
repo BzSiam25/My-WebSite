@@ -138,7 +138,9 @@ export function HeroSection() {
                 {ctaButtons.map((btn: any, idx: number) => {
                   const targetLink = (btn.link === '#contact' || btn.link === '/#contact' || btn.label.toLowerCase().includes('contact'))
                     ? '/contact'
-                    : btn.link;
+                    : (btn.link === '#projects' || btn.link === '/#projects' || btn.label.toLowerCase().includes('project'))
+                      ? '/featured-work'
+                      : btn.link;
                   const isExternal = targetLink.startsWith('http://') || targetLink.startsWith('https://');
 
                   return (
