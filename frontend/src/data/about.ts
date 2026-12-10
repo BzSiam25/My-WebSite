@@ -13,6 +13,5 @@ export const aboutData: AboutData = {
     'System Architecture',
     'Applied AI & Vision',
     'Scalable Web Systems',
-    'Open Source Leadership',
   ],
 };

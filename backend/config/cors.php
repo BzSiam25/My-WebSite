@@ -34,7 +34,8 @@ return [
 
     'allowed_origins' => array_values(array_unique($allowedOrigins)),
 
-    'allowed_origins_patterns' => ['*.netlify.app'],
+    // Regex patterns (not wildcards): the live Netlify sites and their deploy previews
+    'allowed_origins_patterns' => ['#^https://([a-z0-9-]+--)?(bayezid-siam|bzsiam)\.netlify\.app$#'],
 
     'allowed_headers' => [
         'Content-Type',

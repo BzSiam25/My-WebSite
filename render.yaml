@@ -6,6 +6,8 @@ services:
     dockerfilePath: Dockerfile
     healthCheckPath: /api/health
     envVars:
+      - key: APP_KEY
+        sync: false
       - key: APP_NAME
         value: Md. Bayezid Hasan Siam - Portfolio
       - key: APP_ENV

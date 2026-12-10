@@ -47,7 +47,6 @@ class OriginalPortfolioSeeder extends Seeder
               'System Architecture',
               'Applied AI & Vision',
               'Scalable Web Systems',
-              'Open Source Leadership',
           ],
         ]);
 

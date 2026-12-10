@@ -12,6 +12,19 @@ mkdir -p storage/app/public \
     bootstrap/cache
 chmod -R 777 storage bootstrap/cache || true
 
+# Laravel cannot boot without an application key; generate one if the host did not provide it
+if [ -z "${APP_KEY}" ]; then
+    echo "APP_KEY not set - generating a temporary key (set APP_KEY in Render to keep it stable)..."
+    export APP_KEY="$(php artisan key:generate --show --no-ansi)"
+fi
+
+# SQLite database file is not committed to git; create it on a fresh server
+if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
+    DB_FILE="${DB_DATABASE:-database/database.sqlite}"
+    mkdir -p "$(dirname "$DB_FILE")"
+    [ -f "$DB_FILE" ] || touch "$DB_FILE"
+fi
+
 # Run database migrations in production
 echo "Running Database Migrations..."
 php artisan migrate --force
